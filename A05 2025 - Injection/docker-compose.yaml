@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  ssti-vulnerable-app:
+    build: .
+    container_name: ssti-vulnerable-app
+    ports:
+      - "5000:5000"
+    environment:
+      - FLASK_ENV=development
+      - FLASK_DEBUG=1
+    # Для изоляции - ограничиваем ресурсы
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 256M
+    # Защита от выхода в хостовую сеть (опционально)
+    networks:
+      - isolated-net
+
+networks:
+  isolated-net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/24
