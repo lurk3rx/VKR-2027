@@ -1,0 +1,9 @@
+FROM postgres:16-alpine
+
+ENV POSTGRES_DB=BAC
+ENV POSTGRES_USER=BAC
+ENV POSTGRES_PASSWORD=BAC
+
+COPY init.sql /docker-entrypoint-initdb.d/
+
+EXPOSE 5432
