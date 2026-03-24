@@ -1,0 +1,66 @@
+/* auth.css - стили для блока авторизации */
+.center-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 70px);
+    padding: 20px;
+}
+
+.auth-card {
+    background: white;
+    border-radius: 24px;
+    padding: 40px;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.shop-title {
+    font-family: 'Inter', sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: #892422;
+    margin-bottom: 30px;
+}
+
+.button-group {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.btn {
+    font-family: 'Inter', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    padding: 12px 32px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-login {
+    background-color: #892422;
+    color: white;
+}
+
+.btn-login:hover {
+    background-color: #6b1b19;
+    transform: translateY(-2px);
+}
+
+.btn-register {
+    background-color: transparent;
+    color: #892422;
+    border: 2px solid #892422;
+}
+
+.btn-register:hover {
+    background-color: #892422;
+    color: white;
+    transform: translateY(-2px);
+}

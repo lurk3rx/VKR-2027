@@ -1,5 +1,0 @@
-services:
-  ssrf:
-    image: gavno
-    ports:
-      - "5000:5000"
