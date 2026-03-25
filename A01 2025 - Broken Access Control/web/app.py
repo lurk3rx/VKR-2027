@@ -1,5 +1,4 @@
 from flask import Flask, render_template, request, redirect, make_response, url_for
-from flask_login import LoginManager, UserMixin, login_user, logout_user, login_required, current_user
 import jwt
 import psycopg2
 import bcrypt
@@ -11,29 +10,11 @@ def get_db():
 
 app = Flask(__name__)
 
-login_manager = LoginManager(app)
-login_manager.login_view = 'login_page'
+
 
 
 #jwt = JWTManager(app)  
-class User(UserMixin):
-    def __init__(self, user_id, login, role):
-        self.id = user_id
-        self.login = login
-        self.role = role
-        
-@login_manager.user_loader
-def load_user(user_id):
-    conn = get_db()
-    cur = conn.cursor()
-    cur.execute("SELECT id, login, role FROM users WHERE id = %s", (user_id,))
-    user_data = cur.fetchone()
-    cur.close()
-    conn.close()
 
-    if user_data:
-        return User(user_data[0], user_data[1], user_data[2])
-    return None
 
 def token_required(f):
     @wraps(f)
@@ -95,17 +76,33 @@ def login_page():
         if bcrypt.checkpw(password.encode('UTF-8'), password_hash.encode('UTF-8')):
             
             
-            token = jwt.encode({'id':user_id,  'user': user,"exp": 123123123},'secret', 'HS256')
+            token = jwt.encode({'id':user_id,  'user': user,"exp": 1874352111},'secret', 'HS256')
 
             response = make_response(redirect(url_for('profile_page')))
-            response.set_cookie(token)
+            response.set_cookie('token', token)
     
             return response
         else:
             return redirect("/login")
 
+def get_user():
+    token = request.cookies.get('token')
+    if not token:
+        return None
+    print(token)
+    try:
+        data = jwt.decode(token, 'secret', 'HS256')
+        print(data)
+        return data
+    except:
+        return None
+    
 @app.route("/profile")
 def profile_page():
+    user = get_user()
+    print(user)
+    if not user:
+        return redirect(url_for('login_page'))
     return render_template("profile.html")
 
 if __name__ == '__main__':

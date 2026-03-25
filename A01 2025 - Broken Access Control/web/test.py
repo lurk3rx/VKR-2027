@@ -1,8 +1,7 @@
 import jwt
 
 
-encoded_jwt = jwt.encode({"some": "payload"}, "secret", algorithm="HS256")
+encoded_jwt = jwt.encode({"some": "payload", "exp": 1874352111}, "secret", "HS256")
 
-print(jwt.decode(encoded_jwt, "secret", algorithms=["HS256"])
-)
+print(jwt.decode(encoded_jwt, "secret", "HS256"))
                          
