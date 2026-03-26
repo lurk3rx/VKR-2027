@@ -9,6 +9,7 @@ CREATE TABLE IF NOT EXISTS users (
 
 CREATE TABLE IF NOT EXISTS notes (
     id_note SERIAL PRIMARY KEY,
+    note_header TEXT NOT NULL,
     text_of_note TEXT NOT NULL,
     owner_note INT NOT NULL
 );
@@ -24,8 +25,8 @@ INSERT INTO users (login, password_hash, role)
 VALUES ('user', '$2a$10$M8pR5kE7tY9uIoP2aSdF6uXzQwErTyUiOpAsDfGhJkLzXcVbNmQwE', 'user')
 ON CONFLICT (login) DO NOTHING;
 
-INSERT INTO notes (text_of_note, owner_note)
-VALUES ('Главная админская заметка TulSU{D1Pl0M}', 1);
+INSERT INTO notes (note_header, text_of_note, owner_note)
+VALUES ('Главная админская заметка', 'TulSU{D1Pl0M}', 1);
 
 DO $$
 BEGIN

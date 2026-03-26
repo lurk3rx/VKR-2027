@@ -146,51 +146,33 @@
                 </div>
                 
                 <div class="notes-title">
-                    📝 Мои заметки
+                    Мои заметки
                 </div>
                 
-                <div class="note">
-                    <p><strong>Секретный пароль</strong></p>
-                    <p>admin: SuperSecret123</p>
-                    <small>Добавлено: 24.03.2026</small>
-                </div>
-                
-                <div class="note">
-                    <p><strong>Доступ к серверу</strong></p>
-                    <p>SSH: 192.168.1.100:22</p>
-                    <small>Добавлено: 23.03.2026</small>
-                </div>
-                
-                <div class="note">
-                    <p><strong>Заметка</strong></p>
-                    <p>Не забыть обновить firewall</p>
-                    <small>Добавлено: 22.03.2026</small>
-                </div>
-                <div class="add-note-form">
-                    <input type="text" id="noteTitle" placeholder="Заголовок заметки">
-                    <textarea id="noteContent" rows="3" placeholder="Текст заметки..."></textarea>
-                    <button class="btn-create" onclick="alert('Заметка создана! (демо)')">➕ Создать заметку</button>
-                </div>
+              <!-- Динамические заметки из базы данных -->
+                {% if notes %}
+                    {% for note in notes %}
+                    <div class="note">
+                        <p><strong>{{ note.note_header }}</strong></p>
+                        <p>{{ note.text_of_note }}</p>
+                        <small>Добавлено: {{ note.id }}</small> <!-- тут можно добавить дату, если есть -->
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="note">
+                        <p>У вас пока нет заметок</p>
+                        <small>Создайте первую заметку выше</small>
+                    </div>
+                {% endif %}
+                <form class="add-note-form" method="POST" action="/create-note">
+                    <input type="text" id="noteTitle" name="noteTitle" placeholder="Заголовок заметки">
+                    <textarea id="noteContent" name="noteContent" rows="3" placeholder="Текст заметки..."></textarea>
+                    <button class="btn-create">Создать заметку</button>
+                </form>
             
                 
-                <a href="A01.html" class="back-link">← На главную</a>
+                <a href="/" class="back-link">← На главную</a>
             </div>
         </div>
-        
-        <script>
-            // Просто для демо, чтобы показать создание заметки
-            document.querySelector('.btn-create').addEventListener('click', function() {
-                var title = document.getElementById('noteTitle').value;
-                var content = document.getElementById('noteContent').value;
-                
-                if (title && content) {
-                    alert('📝 Заметка "' + title + '" создана!\n(в реальном приложении она бы сохранилась в БД)');
-                    document.getElementById('noteTitle').value = '';
-                    document.getElementById('noteContent').value = '';
-                } else {
-                    alert('Заполните заголовок и текст заметки');
-                }
-            });
-        </script>
     </body>
 </html>

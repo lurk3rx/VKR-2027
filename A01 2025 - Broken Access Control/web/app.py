@@ -112,20 +112,50 @@ def create_note():
         return redirect(url_for('login_page'))
     user_id = user.get('id')
 
-    text_note = "Тестовая записка"
-    print("=======Проверка типа данных=======")
-    print(user)
-    print(user_id)
-    print(type(user_id))
+    header_note = request.form.get('noteTitle')
+    text_note = request.form.get('noteContent')
+    
+
+    print("=======Проверка данных=======")
+    print(header_note, text_note)
     conn = get_db()
     cur = conn.cursor()
 
-    cur.execute("INSERT INTO notes (text_of_note, owner_note) VALUES (%s,%s)",(text_note, user_id))
+    cur.execute("INSERT INTO notes (note_header, text_of_note, owner_note) VALUES (%s,%s,%s)",(header_note,text_note, user_id))
     conn.commit()
 
     cur.close()
     conn.close() 
-    return "Успешно"
+    return redirect(url_for('profile_page'))
+
+@app.route('/get-notes')
+def get_note():
+    user_id = request.args.get('user_id')
+
+    conn = get_db()
+    cur = conn.cursor()
+
+    cur.execute("SELECT * FROM notes WHERE owner_note = %s", (user_id,))
+    rows = cur.fetchall()
+        
+    cur.close()
+    conn.close()
+
+    notes = []
+    for row in rows:
+        notes.append({
+            'id':row[0],
+            'note_header':row[1],
+            'text_of_note':row[2],
+            'owner_note':row[3]
+        })
+    
+    for note in notes:
+        print(note['note_header'])
+        print(note['text_of_note'])
+
+    return render_template('profile.html', notes=notes, user_id=user_id)
+
 
 if __name__ == '__main__':
     app.run()
