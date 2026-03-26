@@ -7,15 +7,25 @@ CREATE TABLE IF NOT EXISTS users (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
+CREATE TABLE IF NOT EXISTS notes (
+    id_note SERIAL PRIMARY KEY,
+    text_of_note TEXT NOT NULL,
+    owner_note INT NOT NULL
+);
+
+
 CREATE INDEX IF NOT EXISTS idx_users_login ON users(login);
 
 INSERT INTO users (login, password_hash, role)
-VALUES ('admin', '$2a$10$N9qo8uLOickgx2ZMRZoMy.MrJ7lZfN5LqF5LqF5LqF5LqF5LqF5LqF', 'admin')
+VALUES ('admin', '$2a$10$z9TE.kp12HmUxQhA2WTGjOoFsTJvo3tpdGun7ai9yHwshYVHsP92i', 'admin')
 ON CONFLICT (login) DO NOTHING;
 
 INSERT INTO users (login, password_hash, role)
 VALUES ('user', '$2a$10$M8pR5kE7tY9uIoP2aSdF6uXzQwErTyUiOpAsDfGhJkLzXcVbNmQwE', 'user')
 ON CONFLICT (login) DO NOTHING;
+
+INSERT INTO notes (text_of_note, owner_note)
+VALUES ('Главная админская заметка TulSU{D1Pl0M}', 1);
 
 DO $$
 BEGIN

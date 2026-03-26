@@ -105,5 +105,27 @@ def profile_page():
         return redirect(url_for('login_page'))
     return render_template("profile.html")
 
+@app.route('/create-note', methods=['POST'])
+def create_note():
+    user = get_user()
+    if not user:
+        return redirect(url_for('login_page'))
+    user_id = user.get('id')
+
+    text_note = "Тестовая записка"
+    print("=======Проверка типа данных=======")
+    print(user)
+    print(user_id)
+    print(type(user_id))
+    conn = get_db()
+    cur = conn.cursor()
+
+    cur.execute("INSERT INTO notes (text_of_note, owner_note) VALUES (%s,%s)",(text_note, user_id))
+    conn.commit()
+
+    cur.close()
+    conn.close() 
+    return "Успешно"
+
 if __name__ == '__main__':
     app.run()
