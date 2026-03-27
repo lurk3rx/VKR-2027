@@ -150,9 +150,6 @@ def get_note():
             'text_of_note':row[2],
             'owner_note':row[3]
         })
-    
-
-
     return notes
     #return render_template('profile.html', notes=notes, user_id=user_id)
 

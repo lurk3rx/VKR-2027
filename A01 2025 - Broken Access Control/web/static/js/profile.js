@@ -12,24 +12,20 @@ function parseJwt(token) {
     }
 }
 
-// Получаем токен из куки
 function getCookie(name) {
     const value = `; ${document.cookie}`;
     const parts = value.split(`; ${name}=`);
     if (parts.length === 2) return parts.pop().split(';').shift();
 }
 
-// Получаем токен
-const token = getCookie('token'); // Или как называется ваша кука
+const token = getCookie('token');
 
 if (token) {
-    // Декодируем токен
     const decoded = parseJwt(token);
-    const userId = decoded.id; // Берем id из токена
+    const userId = decoded.id;
     
     console.log('Текущий user_id:', userId);
     
-    // Отправляем запрос с текущим user_id
     fetch(`http://localhost:5000/get-notes?user_id=${userId}`)
         .then(response => response.json())
         .then(data => {
