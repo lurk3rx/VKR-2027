@@ -1,4 +1,5 @@
-from flask import Flask, render_template, request, redirect, make_response, url_for
+from flask import Flask, render_template, request, redirect, make_response, url_for, jsonify
+from flask_cors import CORS
 import jwt
 import psycopg2
 import bcrypt
@@ -9,13 +10,7 @@ def get_db():
     return conn
 
 app = Flask(__name__)
-
-
-
-
-#jwt = JWTManager(app)  
-
-
+CORS(app)
 def token_required(f):
     @wraps(f)
     def decorated(*args, **kwargs):
@@ -103,7 +98,9 @@ def profile_page():
     print(user)
     if not user:
         return redirect(url_for('login_page'))
-    return render_template("profile.html")
+    print(user.get('user'))
+
+    return render_template("profile.html", user = user.get('user'), user_id = user.get('id'))
 
 @app.route('/create-note', methods=['POST'])
 def create_note():
@@ -131,6 +128,10 @@ def create_note():
 @app.route('/get-notes')
 def get_note():
     user_id = request.args.get('user_id')
+    
+    # user_cookie_id = get_user()
+    # if int(user_id) != user_cookie_id.get('id'):
+    #     return '403'
 
     conn = get_db()
     cur = conn.cursor()
@@ -150,11 +151,10 @@ def get_note():
             'owner_note':row[3]
         })
     
-    for note in notes:
-        print(note['note_header'])
-        print(note['text_of_note'])
 
-    return render_template('profile.html', notes=notes, user_id=user_id)
+
+    return notes
+    #return render_template('profile.html', notes=notes, user_id=user_id)
 
 
 if __name__ == '__main__':
