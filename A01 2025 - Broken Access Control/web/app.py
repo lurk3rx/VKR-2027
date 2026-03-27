@@ -74,7 +74,7 @@ def login_page():
             token = jwt.encode({'id':user_id,  'user': user,"exp": 1874352111},'secret', 'HS256')
 
             response = make_response(redirect(url_for('profile_page')))
-            response.set_cookie('token', token)
+            response.set_cookie('token', token, httponly=False)
     
             return response
         else:
@@ -129,9 +129,12 @@ def create_note():
 def get_note():
     user_id = request.args.get('user_id')
     
-    # user_cookie_id = get_user()
-    # if int(user_id) != user_cookie_id.get('id'):
-    #     return '403'
+    user_cookie_id = get_user()
+
+    print("=======================================================================================",user_id, user_cookie_id)
+
+    if int(user_id) != user_cookie_id.get('id'):
+        return '403'
 
     conn = get_db()
     cur = conn.cursor()
