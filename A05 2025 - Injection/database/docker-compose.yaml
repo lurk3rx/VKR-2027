@@ -1,0 +1,13 @@
+version: '3.8'
+
+services:
+  postgres:
+    build: .
+    container_name: postgres_db
+    environment:
+      POSTGRES_DB: BAC
+      POSTGRES_USER: BAC
+      POSTGRES_PASSWORD: BAC
+    ports:
+      - "5432:5432"
+    restart: unless-stopped

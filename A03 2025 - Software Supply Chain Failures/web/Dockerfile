@@ -1,5 +1,5 @@
 FROM python:3.9-alpine
-RUN echo "CTF{y4ml_supply_chain_f41l}" > /flag.txt
+RUN echo "TulSU{D1Pl0M}" > /flag.txt
 WORKDIR /app
 COPY app.py .
 COPY templates/ templates/

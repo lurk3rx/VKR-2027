@@ -1,42 +1,46 @@
-﻿### Уязвимость Injection (Инъекции)
+﻿### Broken Access Control
 
-Это уязвимость приложения, которая позволяет передавать недоверенные пользовательские данные интерпретатору (например, браузеру, базе данных, командной строке) и заставляет интерпретатор выполнять части этих данных как команды.
+Это уязвимость безопасности, при которой система не может правильно ограничить действия пользователя, позволяя ему получать доступ к данным, функциям или ресурсам, на которые у него нет разрешения.
 
 #### Какие входят CWE:
-CWE-20 Improper Input Validation\
-CWE-74 Improper Neutralization of Special Elements in Output Used by a Downstream Component ('Injection')\
-CWE-76 Improper Neutralization of Equivalent Special Elements\
-CWE-77 Improper Neutralization of Special Elements used in a Command ('Command Injection')\
-CWE-78 Improper Neutralization of Special Elements used in an OS Command ('OS Command Injection')\
-CWE-79 Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting')\
-CWE-80 Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS)\
-CWE-83 Improper Neutralization of Script in Attributes in a Web Page\
-CWE-86 Improper Neutralization of Invalid Characters in Identifiers in Web Pages\
-CWE-88 Improper Neutralization of Argument Delimiters in a Command ('Argument Injection')\
-CWE-89 Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection')\
-CWE-90 Improper Neutralization of Special Elements used in an LDAP Query ('LDAP Injection')\
-CWE-91 XML Injection (aka Blind XPath Injection)\
-CWE-93 Improper Neutralization of CRLF Sequences ('CRLF Injection')\
-CWE-94 Improper Control of Generation of Code ('Code Injection')\
-CWE-95 Improper Neutralization of Directives in Dynamically Evaluated Code ('Eval Injection')\
-CWE-96 Improper Neutralization of Directives in Statically Saved Code ('Static Code Injection')\
-CWE-97 Improper Neutralization of Server-Side Includes (SSI) Within a Web Page\
-CWE-98 Improper Control of Filename for Include/Require Statement in PHP Program ('PHP Remote File Inclusion')\
-CWE-99 Improper Control of Resource Identifiers ('Resource Injection')\
-CWE-103 Struts: Incomplete validate() Method Definition\
-CWE-104 Struts: Form Bean Does Not Extend Validation Class\
-CWE-112 Missing XML Validation\
-CWE-113 Improper Neutralization of CRLF Sequences in HTTP Headers ('HTTP Response Splitting')\
-CWE-114 Process Control\
-CWE-115 Misinterpretation of Output\
-CWE-116 Improper Encoding or Escaping of Output\
-CWE-129 Improper Validation of Array Index\
-CWE-159 Improper Handling of Invalid Use of Special Elements\
-CWE-470 Use of Externally-Controlled Input to Select Classes or Code ('Unsafe Reflection')\
-CWE-493 Critical Public Variable Without Final Modifier\
-CWE-500 Public Static Field Not Marked Final\
-CWE-564 SQL Injection: Hibernate\
-CWE-610 Externally Controlled Reference to a Resource in Another Sphere\
-CWE-643 Improper Neutralization of Data within XPath Expressions ('XPath Injection')\
-CWE-644 Improper Neutralization of HTTP Headers for Scripting Syntax\
-CWE-917 Improper Neutralization of Special Elements used in an Expression Language Statement ('Expression Language Injection')
+CWE-22 Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal')\
+CWE-23 Relative Path Traversal\
+CWE-36 Absolute Path Traversal\
+CWE-59 Improper Link Resolution Before File Access ('Link Following')\
+CWE-61 UNIX Symbolic Link (Symlink) Following\
+CWE-65 Windows Hard Link\
+CWE-200 Exposure of Sensitive Information to an Unauthorized Actor\
+CWE-201 Exposure of Sensitive Information Through Sent Data\
+CWE-219 Storage of File with Sensitive Data Under Web Root\
+CWE-276 Incorrect Default Permissions\
+CWE-281 Improper Preservation of Permissions\
+CWE-282 Improper Ownership Management\
+CWE-283 Unverified Ownership\
+CWE-284 Improper Access Control\
+CWE-285 Improper Authorization\
+CWE-352 Cross-Site Request Forgery (CSRF)\
+CWE-359 Exposure of Private Personal Information to an Unauthorized Actor\
+CWE-377 Insecure Temporary File\
+CWE-379 Creation of Temporary File in Directory with Insecure Permissions\
+CWE-402 Transmission of Private Resources into a New Sphere ('Resource Leak')\
+CWE-424 Improper Protection of Alternate Path\
+CWE-425 Direct Request ('Forced Browsing')\
+CWE-441 Unintended Proxy or Intermediary ('Confused Deputy')\
+CWE-497 Exposure of Sensitive System Information to an Unauthorized Control Sphere\
+CWE-538 Insertion of Sensitive Information into Externally-Accessible File or Directory\
+CWE-540 Inclusion of Sensitive Information in Source Code\
+CWE-548 Exposure of Information Through Directory Listing\
+CWE-552 Files or Directories Accessible to External Parties\
+CWE-566 Authorization Bypass Through User-Controlled SQL Primary Key\
+CWE-601 URL Redirection to Untrusted Site ('Open Redirect')\
+CWE-615 Inclusion of Sensitive Information in Source Code Comments\
+CWE-639 Authorization Bypass Through User-Controlled Key\
+CWE-668 Exposure of Resource to Wrong Sphere\
+CWE-732 Incorrect Permission Assignment for Critical Resource\
+CWE-749 Exposed Dangerous Method or Function\
+CWE-862 Missing Authorization\
+CWE-863 Incorrect Authorization\
+CWE-918 Server-Side Request Forgery (SSRF)\
+CWE-922 Insecure Storage of Sensitive Information\
+CWE-1275 Sensitive Cookie with Improper SameSite Attribute
+

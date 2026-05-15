@@ -3,7 +3,7 @@
     border-radius: 24px;
     padding: 40px;
     width: 100%;
-    max-width: 900px;  /* шире, чтобы вместить две панели */
+    max-width: 900px;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
     text-align: center;
 }
