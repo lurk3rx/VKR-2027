@@ -71,14 +71,19 @@ def login_page():
         if bcrypt.checkpw(password.encode('UTF-8'), password_hash.encode('UTF-8')):
             
             
-            token = jwt.encode({'id':user_id,  'user': user,"exp": 1874352111},'secret', 'HS256')
+            # token = jwt.encode({'id':user_id,  'user': user,"exp": 1874352111},'secret', 'HS256')
 
-            response = make_response(redirect(url_for('profile_page')))
-            response.set_cookie('token', token, httponly=False)
+            # response = make_response(redirect(url_for('profile_page')))
+            # response.set_cookie('token', token, httponly=False)
     
-            return response
+            return redirect("/2fa")
         else:
             return redirect("/login")
+        
+@app.route("/2fa", method=['GET', 'POST'])
+def tfa():
+    if request.method == "GET":
+        return render_template("2fa.html") 
 
 def get_user():
     token = request.cookies.get('token')

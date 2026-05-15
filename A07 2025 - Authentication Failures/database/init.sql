@@ -14,6 +14,11 @@ CREATE TABLE IF NOT EXISTS notes (
     owner_note INT NOT NULL
 );
 
+CREATE TABLE IF NOT EXISTS otp_codes (
+    id_code SERIAL PRIMARY KEY,
+    code INT NOT NULL,
+    code_owner TEXT NOT NULL
+);
 
 CREATE INDEX IF NOT EXISTS idx_users_login ON users(login);
 
