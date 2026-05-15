@@ -160,8 +160,8 @@ def get_note():
 @app.errorhandler(404)
 def page_not_found(e):
     path = escape(request.path)
-    #return render_template_string(f"<h1>404 - страница не найдена</h1><p>Запрошенный путь: {path}</p>"), 404
-    return render_template("404.html", path=path), 404
+    return render_template_string(f"<h1>404 - страница не найдена</h1><p>Запрошенный путь: {path}</p>"), 404
+#    return render_template("404.html", path=path), 404
 
 if __name__ == '__main__':
     app.run()
