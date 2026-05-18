@@ -90,20 +90,16 @@ def get_user():
     except:
         return None
 
-# ========== НОВЫЙ ФУНКЦИОНАЛ: СМЕНА ТЕМЫ ЧЕРЕЗ PICKLE (УЯЗВИМОСТЬ) ==========
-
 @app.route("/set-theme", methods=['POST'])
 def set_theme():
     """Сохраняет настройки темы в куке через pickle (УЯЗВИМО!)"""
     theme = request.form.get('theme', 'light')
     
-    # Уязвимое место: сериализуем данные через pickle
     theme_data = {
         'theme': theme,
         'user_agent': request.headers.get('User-Agent', 'unknown')
     }
     
-    # Сериализуем через pickle и кодируем в base64
     pickled_data = pickle.dumps(theme_data)
     encoded_data = base64.b64encode(pickled_data).decode()
     
@@ -118,7 +114,6 @@ def get_theme():
     
     if encoded_data:
         try:
-            # УЯЗВИМО: десериализуем напрямую без проверки
             decoded_data = base64.b64decode(encoded_data)
             theme_data = pickle.loads(decoded_data)  # <-- БОМБА!
             return jsonify(theme_data)
@@ -126,8 +121,6 @@ def get_theme():
             return jsonify({'theme': 'light', 'error': str(e)})
     
     return jsonify({'theme': 'light'})
-
-# ========== ОСТАЛЬНЫЕ МАРШРУТЫ ==========
 
 @app.route("/profile")
 def profile_page():

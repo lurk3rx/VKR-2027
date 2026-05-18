@@ -98,7 +98,6 @@ def get_user():
     except:
         return None
 
-# ========== НОВЫЙ ФУНКЦИОНАЛ: СМЕНА ТЕМЫ ЧЕРЕЗ PICKLE (УЯЗВИМОСТЬ) ==========
 
 @app.route("/set-theme", methods=['POST'])
 def set_theme():
@@ -129,7 +128,6 @@ def get_theme():
             print(f"[ERROR] {e}")
     return jsonify({'theme': 'light'})
 
-# ========== ОСТАЛЬНЫЕ МАРШРУТЫ ==========
 
 @app.route("/profile")
 def profile_page():

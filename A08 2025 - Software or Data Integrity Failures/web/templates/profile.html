@@ -6,7 +6,6 @@
         <link rel="stylesheet" href="/static/css/auth.css">
         <link rel="stylesheet" href="/static/css/profile.css">
         <style>
-            /* Светлая тема (по умолчанию) */
             body.light-theme {
                 background-color: #f5f5f5;
                 color: #333333;
@@ -29,7 +28,6 @@
                 border: 2px solid #e0e0e0;
             }
             
-            /* ТЁМНАЯ ТЕМА — серый фон, белый шрифт */
             body.dark-theme {
                 background-color: #2a2a2a;
                 color: #ffffff;
@@ -150,7 +148,6 @@
                     {{ user }}
                 </div>
                 
-                <!-- БЛОК ВЫБОРА ТЕМЫ -->
                 <div class="theme-selector">
                     <strong>🎨 Тема оформления:</strong>
                     <select id="themeSelect">
@@ -180,7 +177,6 @@
         
         <script src="/static/js/profile.js"></script>
         <script>
-            // Загрузка сохранённой темы при старте
             fetch('/get-theme')
                 .then(res => res.json())
                 .then(data => {
@@ -196,7 +192,6 @@
                 })
                 .catch(console.error);
             
-            // Обработчик смены темы (сохраняет через уязвимый pickle)
             document.getElementById('themeSelect').addEventListener('change', function(e) {
                 const theme = e.target.value;
                 
