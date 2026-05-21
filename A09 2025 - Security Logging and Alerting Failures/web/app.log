@@ -1,0 +1,61 @@
+2026-05-21 18:54:48,739 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-05-21 18:54:48,739 - INFO - [33mPress CTRL+C to quit[0m
+2026-05-21 18:55:04,383 - INFO - 127.0.0.1 - - [21/May/2026 18:55:04] "GET / HTTP/1.1" 200 -
+2026-05-21 18:55:04,477 - INFO - 127.0.0.1 - - [21/May/2026 18:55:04] "GET /static/images/Logo.png HTTP/1.1" 200 -
+2026-05-21 18:55:04,479 - INFO - 127.0.0.1 - - [21/May/2026 18:55:04] "GET /static/css/auth.css HTTP/1.1" 200 -
+2026-05-21 18:55:04,479 - INFO - 127.0.0.1 - - [21/May/2026 18:55:04] "GET /static/css/index.css HTTP/1.1" 200 -
+2026-05-21 18:55:04,778 - INFO - 127.0.0.1 - - [21/May/2026 18:55:04] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-05-21 18:55:06,078 - INFO - 127.0.0.1 - - [21/May/2026 18:55:06] "GET /login HTTP/1.1" 200 -
+2026-05-21 18:55:06,107 - INFO - 127.0.0.1 - - [21/May/2026 18:55:06] "[36mGET /static/css/index.css HTTP/1.1[0m" 304 -
+2026-05-21 18:55:06,108 - INFO - 127.0.0.1 - - [21/May/2026 18:55:06] "[36mGET /static/images/Logo.png HTTP/1.1[0m" 304 -
+2026-05-21 18:55:06,117 - INFO - 127.0.0.1 - - [21/May/2026 18:55:06] "GET /static/css/login.css HTTP/1.1" 200 -
+2026-05-21 18:55:12,333 - INFO - 127.0.0.1 - - [21/May/2026 18:55:12] "[32mPOST /login HTTP/1.1[0m" 302 -
+2026-05-21 18:55:12,337 - INFO - 127.0.0.1 - - [21/May/2026 18:55:12] "GET /login HTTP/1.1" 200 -
+2026-05-21 18:55:12,368 - INFO - 127.0.0.1 - - [21/May/2026 18:55:12] "[36mGET /static/css/index.css HTTP/1.1[0m" 304 -
+2026-05-21 18:55:12,369 - INFO - 127.0.0.1 - - [21/May/2026 18:55:12] "[36mGET /static/css/login.css HTTP/1.1[0m" 304 -
+2026-05-21 18:55:12,370 - INFO - 127.0.0.1 - - [21/May/2026 18:55:12] "[36mGET /static/images/Logo.png HTTP/1.1[0m" 304 -
+2026-05-21 18:55:16,010 - WARNING - Failed login attempt - username: 123
+2026-05-21 18:55:16,011 - INFO - 127.0.0.1 - - [21/May/2026 18:55:16] "POST /login HTTP/1.1" 200 -
+2026-05-21 18:55:18,432 - INFO - 127.0.0.1 - - [21/May/2026 18:55:18] "GET /login HTTP/1.1" 200 -
+2026-05-21 19:02:45,480 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-05-21 19:02:45,480 - INFO - [33mPress CTRL+C to quit[0m
+2026-05-21 19:02:56,919 - WARNING - Failed login - username: 123, IP: 127.0.0.1
+2026-05-21 19:02:56,920 - INFO - 127.0.0.1 - - [21/May/2026 19:02:56] "POST /login HTTP/1.1" 200 -
+2026-05-21 19:02:58,867 - WARNING - Failed login - username: 123, IP: 127.0.0.1
+2026-05-21 19:02:58,867 - INFO - 127.0.0.1 - - [21/May/2026 19:02:58] "POST /login HTTP/1.1" 200 -
+2026-05-21 19:03:00,445 - WARNING - Failed login - username: 123, IP: 127.0.0.1
+2026-05-21 19:03:00,446 - INFO - 127.0.0.1 - - [21/May/2026 19:03:00] "POST /login HTTP/1.1" 200 -
+2026-05-21 19:03:01,737 - WARNING - Failed login - username: 123, IP: 127.0.0.1
+2026-05-21 19:03:01,738 - INFO - 127.0.0.1 - - [21/May/2026 19:03:01] "POST /login HTTP/1.1" 200 -
+2026-05-21 19:03:04,217 - WARNING - Failed login - username: 123, IP: 127.0.0.1
+2026-05-21 19:03:04,217 - CRITICAL - ALERT: BRUTEFORCE ATTACK! IP: 127.0.0.1, username: 123, attempts: 5
+2026-05-21 19:03:04,217 - INFO - 127.0.0.1 - - [21/May/2026 19:03:04] "POST /login HTTP/1.1" 200 -
+2026-05-21 19:04:11,780 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-05-21 19:04:11,780 - INFO - [33mPress CTRL+C to quit[0m
+2026-05-21 19:04:13,799 - ERROR - Exception on /login [POST]
+Traceback (most recent call last):
+  File "C:\Users\denis\AppData\Local\Programs\Python\Python314\Lib\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+  File "C:\Users\denis\AppData\Local\Programs\Python\Python314\Lib\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "C:\Users\denis\AppData\Local\Programs\Python\Python314\Lib\site-packages\flask_cors\extension.py", line 176, in wrapped_function
+    return cors_after_request(app.make_response(f(*args, **kwargs)))
+                                                ~^^^^^^^^^^^^^^^^^
+  File "C:\Users\denis\AppData\Local\Programs\Python\Python314\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\denis\AppData\Local\Programs\Python\Python314\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "e:\Share\Сессия 8\Комплексное обеспечение защиты информации объекта информатизации (КП) (Э)\ВКР\A09 2025 - Security Logging and Alerting Failures\web\app.py", line 87, in login_page
+    logging.warning(f"Failed login - username: {username}, IP: {ip}")
+                                                                ^^
+NameError: name 'ip' is not defined. Did you mean: 'id'?
+2026-05-21 19:04:13,813 - INFO - 127.0.0.1 - - [21/May/2026 19:04:13] "[35m[1mPOST /login HTTP/1.1[0m" 500 -
+2026-05-21 19:04:39,751 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-05-21 19:04:39,751 - INFO - [33mPress CTRL+C to quit[0m
+2026-05-21 19:04:41,464 - WARNING - Failed login - username: 123
+2026-05-21 19:04:41,464 - INFO - 127.0.0.1 - - [21/May/2026 19:04:41] "POST /login HTTP/1.1" 200 -
