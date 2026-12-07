@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/A03/static/css/index.css">
+    <link rel="stylesheet" href="/A03/static/css/converter.css">
+    <title>YAML to JSON Converter</title>
+</head>
+<body>
+    <div class="top-bar">
+        <div class="container">
+            <a href="https://tulsu.ru/">
+                <img src="/A03/static/images/Logo.png" alt="Logo" class="logo">
+            </a>
+            <span class="owasp-text">A03 2025 – Software Supply Chain Failures</span>
+        </div>
+    </div>
+
+    <div class="center-container">
+        <div class="converter-card">
+            <div class="shop-title">Конвертер YAML ⟶ JSON</div>
+            <div class="converter-panels">
+                <div class="panel">
+                    <label>YAML</label>
+                    <textarea id="yamlInput" placeholder="Введите YAML..."></textarea>
+                </div>
+                <div class="panel">
+                    <label>JSON</label>
+                    <textarea id="jsonOutput" readonly placeholder="Результат будет здесь..."></textarea>
+                </div>
+            </div>
+            <button class="btn btn-login" id="convertBtn">Конвертировать</button>
+            <div id="error" style="color: red; margin-top: 15px;"></div>
+        </div>
+    </div>
+    <script>
+        document.getElementById('convertBtn').addEventListener('click', async () => {
+            const yaml = document.getElementById('yamlInput').value;
+            try {
+                const response = await fetch('/A03/convert', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain' },
+                    body: yaml
+                });
+                const data = await response.json();
+                if (data.error) {
+                    document.getElementById('jsonOutput').value = '';
+                    document.getElementById('error').innerText = data.error;
+                } else {
+                    document.getElementById('jsonOutput').value = JSON.stringify(data.result, null, 2);
+                    document.getElementById('error').innerText = '';
+                }
+            } catch (e) {
+                document.getElementById('error').innerText = 'Ошибка сети или сервер не отвечает';
+            }
+        });
+    </script>
+</body>
+</html>

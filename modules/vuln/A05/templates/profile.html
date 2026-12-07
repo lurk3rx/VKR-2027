@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="/A05/static/css/index.css">
+        <link rel="stylesheet" href="/A05/static/css/auth.css">
+        <link rel="stylesheet" href="/A05/static/css/profile.css">
+    </head>
+        <div class="top-bar">
+            <div class="container">
+                <a href="https://tulsu.ru/">
+                   <img src="/A05/static/images/Logo.png" alt="Logo" class="logo">
+                </a>
+                <span class="owasp-text">A05 2025 - Injection</span>
+            </div>
+        </div>
+        
+        <div class="profile-container">
+            <div class="profile-card">
+                <div class="username">
+                    {{ user }}
+                </div>
+                <div class="notes-title">
+                    Мои заметки
+                </div>
+                
+                <div id="notes-container"></div>
+
+                <form class="add-note-form" method="POST" action="/A05/create-note">
+                    <input type="text" id="noteTitle" name="noteTitle" placeholder="Заголовок заметки">
+                    <textarea id="noteContent" name="noteContent" rows="3" placeholder="Текст заметки..."></textarea>
+                    <button class="btn-create">Создать заметку</button>
+                </form>
+            
+                
+                <a href="/A05/" class="back-link">← На главную</a>
+            </div>
+        </div>
+        <script src="/A05/static/js/profile.js"></script>
+    </body>
+</html>
