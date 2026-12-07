@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Мои заметки</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/A04/static/css/index.css">
+    <link rel="stylesheet" href="/A04/static/css/auth.css">
+    <link rel="stylesheet" href="/A04/static/css/profile.css">
+<link rel="stylesheet" href="/A04/static/css/a04.css">
+</head>
+<body>
+    <div class="top-bar">
+        <div class="container">
+            <a href="/A04/"><img src="/A04/static/images/Logo.png" alt="Логотип" class="logo"></a>
+            <span class="owasp-text">A04 2025 - Cryptographic Failures</span>
+        </div>
+    </div>
+    <div class="profile-container">
+        <div class="profile-card">
+            <div class="username">{{ username }}</div>
+            <div class="notes-title">Мои заметки</div>
+            {% if msg %}<div class="a04-message">{{ msg }}</div>{% endif %}
+            {% if error %}<div class="a04-message">{{ error }}</div>{% endif %}
+            <div id="notes-container">
+                {% for note in notes %}
+                    <div class="note">
+                        <p><strong>{{ note[1] }}</strong></p>
+                        <p>{{ note[2] }}</p>
+                        <small>{{ note[3].strftime('%d.%m.%Y %H:%M') }}</small>
+                        <form method="post" action="{{ url_for('delete_note', note_id=note[0]) }}"><button type="submit" class="btn-delete">Удалить</button></form>
+                    </div>
+                {% else %}
+                    <div class="note"><p>У вас пока нет заметок</p><small>Создайте первую заметку ниже</small></div>
+                {% endfor %}
+            </div>
+            <form class="add-note-form" method="post" action="{{ url_for('add_note') }}">
+                <input type="text" name="title" placeholder="Заголовок заметки" maxlength="120" required>
+                <textarea name="content" rows="3" maxlength="10000" placeholder="Текст заметки..." required></textarea>
+                <button type="submit" class="btn-create">Создать заметку</button>
+            </form>
+            <form method="post" action="{{ url_for('logout') }}"><button class="btn-logout" type="submit">Выйти</button></form>
+            <a class="back-link" href="/">На главную OWASP Top 10</a>
+        </div>
+    </div>
+</body>
+</html>
